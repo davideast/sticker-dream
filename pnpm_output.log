@@ -1,0 +1,11 @@
+
+> thermal-sticker-box@0.0.1 dev /app
+> vite
+
+Port 7767 is in use, trying another one...
+Port 7768 is in use, trying another one...
+
+  VITE v7.2.2  ready in 223 ms
+
+  ➜  Local:   http://localhost:7769/
+  ➜  Network: http://192.168.0.2:7769/

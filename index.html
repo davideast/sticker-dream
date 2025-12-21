@@ -1,36 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
-    <title>Sticker Dream</title>
 
-    <!-- Web App Manifest -->
-    <link rel="manifest" href="/manifest.json" />
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Sticker Dream</title>
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="/manifest.json" />
+  <!-- iOS App Settings -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Sticker Dream" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <!-- iOS Icons -->
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
 
-    <!-- iOS App Settings -->
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Sticker Dream" />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
-    />
+<!DOCTYPE html>
+<html lang="en">
 
-    <!-- iOS Icons -->
-    <link rel="apple-touch-icon" href="/icon-192.png" />
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Sticker Dream</title>
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="/manifest.json" />
+  <!-- iOS App Settings -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Sticker Dream" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <!-- iOS Icons -->
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
 
-    <script type="module" src="./src/client.ts"></script>
-    <link rel="stylesheet" href="./src/style.css" />
-  </head>
-  <body>
-    <div class="container">
-      <button class="record" style="display: none">Sticker Dream</button>
-      <audio id="audio"></audio>
-      <p class="transcript">Checking microphone access...</p>
-      <img class="image-display" style="display: none" />
-    </div>
-  </body>
+<body class="bg-gradient-to-br from-brand-pink to-brand-green-light min-h-screen">
+
+  <!-- TODO: Convert to this entire page to modularized React components specified by their own todo comments. Create as separate files in the src/components directory when Astro is set up. -->
+
+  <div class="container mx-auto px-4 py-8">
+    <!-- TODO: Convert to React Header component
+      type HeaderProps { }
+      -->
+    <header class="flex justify-between items-center mb-10">
+      <!-- Logo/Title -->
+      <h1 class="text-5xl font-pixel tracking-wider">STICKER DREAM</h1>
+    </header>
+
+    <main class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- TODO: Convert to React StickerForm component
+        type StickerFormProps {
+          onSubmit: (data: any) => void
+        }
+        -->
+      <section class="bg-brand-green-light border-2 border-black rounded-2xl p-6 shadow-neo-lg grid gap-8"
+        data-purpose="sticker-creation-controls">
+        <!-- TODO: Convert to React TextInput component
+          type TextInputProps {
+            value: string,
+            onChange: (val: string) => void
+          }
+          -->
+        <div data-purpose="idea-input-section">
+          <label class="block text-lg font-bold mb-2" for="sticker-idea">Describe Your Sticker Idea:</label>
+          <textarea
+            class="w-full bg-white border-2 border-black rounded-lg shadow-inner focus:ring-2 focus:ring-black focus:border-black p-3"
+            id="sticker-idea" placeholder="A picture of a Bernese Mountain Dog eating a block of cheese"
+            rows="4"></textarea>
+        </div>
+
+        <!-- TODO: Convert to React ActionButtons component
+          type ActionButtonsProps {
+            onGenerate: () => void,
+            onUpload: () => void
+          }
+          -->
+        <div class="grid grid-cols-2 gap-4" data-purpose="generation-buttons">
+
+          <!--
+            TODO: Wire up button logic to the src/client.ts logic
+          -->
+
+          <button
+            class="@container bg-white bg-brand-green text-black font-bold border-2 border-black rounded-xl shadow-neo-sm hover:translate-x-0.5 hover:translate-y-0.5 transition-all flex items-center justify-center px-2 py-4 min-h-[70px] w-full overflow-hidden">
+            <div class="flex items-center justify-center gap-2 w-full">
+              <span class="text-xl shrink-0">🎙️</span>
+              <span class="text-[clamp(0.5rem,9cqi,1.1rem)] uppercase whitespace-nowrap">
+                Record Prompt
+              </span>
+            </div>
+          </button>
+
+          <button
+            class="@container bg-white bg-brand-green text-black font-bold border-2 border-black rounded-xl shadow-neo-sm hover:translate-x-0.5 hover:translate-y-0.5 transition-all flex items-center justify-center px-2 py-4 min-h-[70px] w-full overflow-hidden">
+            <div class="flex items-center justify-center gap-2 w-full">
+              <span class="text-xl shrink-0">✨</span>
+              <span class="text-[clamp(0.5rem,9cqi,1.1rem)] uppercase whitespace-nowrap">
+                Generate Sticker
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <!-- TODO: Convert to React ArtStyleGrid component
+          type ArtStyleGridProps {
+            selectedStyle: string,
+            onSelect: (style: string) => void
+          }
+          -->
+        <div data-purpose="art-set-selection">
+          <h2 class="text-lg font-bold mb-4 uppercase">CHOOSE YOUR ART SET:</h2>
+          <div class="grid grid-cols-3 gap-3">
+            <!-- TODO: Convert to React ArtStyleCard component
+              type ArtStyleCardProps {
+                label: string,
+                isSelected: boolean
+              }
+              -->
+            <button
+              class="@container bg-white border-2 border-black rounded-lg shadow-neo-sm hover:-translate-y-1 transition-transform aspect-square flex items-center justify-center text-center ring-brand-green ring-offset-2 focus:ring-2 overflow-hidden">
+              <div class="p-2 w-full h-full flex items-center justify-center">
+                <span class="text-[clamp(0.5rem,14cqw,0.9rem)] font-bold leading-tight break-words uppercase">
+                  Coloring Book
+                </span>
+              </div>
+            </button>
+            <button
+              class="@container bg-white border-2 border-black rounded-lg shadow-neo-sm hover:-translate-y-1 transition-transform aspect-square flex items-center justify-center text-center ring-brand-green ring-offset-2 focus:ring-2 overflow-hidden">
+              <div class="p-2 w-full h-full flex items-center justify-center">
+                <span class="text-[clamp(0.5rem,14cqw,0.9rem)] font-bold leading-tight break-words uppercase">
+                  Sports Card
+                </span>
+              </div>
+            </button>
+            <button
+              class="@container bg-white border-2 border-black rounded-lg shadow-neo-sm hover:-translate-y-1 transition-transform aspect-square flex items-center justify-center text-center ring-brand-green ring-offset-2 focus:ring-2 overflow-hidden">
+              <div class="p-2 w-full h-full flex items-center justify-center">
+                <span class="text-[clamp(0.5rem,14cqw,0.9rem)] font-bold leading-tight break-words uppercase">
+                  Trading Cards
+                </span>
+              </div>
+            </button>
+            <button
+              class="@container bg-white border-2 border-black rounded-lg shadow-neo-sm hover:-translate-y-1 transition-transform aspect-square flex items-center justify-center text-center ring-brand-green ring-offset-2 focus:ring-2 overflow-hidden">
+              <div class="p-2 w-full h-full flex items-center justify-center">
+                <span class="text-[clamp(0.5rem,14cqw,0.9rem)] font-bold leading-tight break-words uppercase">
+                  Graphics Card
+                </span>
+              </div>
+            </button>
+            <button
+              class="@container bg-white border-2 border-black rounded-lg shadow-neo-sm hover:-translate-y-1 transition-transform aspect-square flex items-center justify-center text-center ring-brand-green ring-offset-2 focus:ring-2 overflow-hidden">
+              <div class="p-2 w-full h-full flex items-center justify-center">
+                <span class="text-[clamp(0.5rem,14cqw,0.9rem)] font-bold leading-tight break-words uppercase">
+                  Greeting Card
+                </span>
+              </div>
+            </button>
+            <button
+              class="@container bg-white border-2 border-black rounded-lg shadow-neo-sm hover:-translate-y-1 transition-transform aspect-square flex items-center justify-center text-center ring-brand-green ring-offset-2 focus:ring-2 overflow-hidden">
+              <div class="p-2 w-full h-full flex items-center justify-center">
+                <span class="text-[clamp(0.45rem,13cqw,0.85rem)] font-bold leading-tight break-all uppercase">
+                  Stationary
+                </span>
+              </div>
+            </button>
+            <button
+              class="@container bg-white border-2 border-black rounded-lg shadow-neo-sm hover:-translate-y-1 transition-transform aspect-square flex items-center justify-center text-center ring-brand-green ring-offset-2 focus:ring-2 overflow-hidden">
+              <div class="p-2 w-full h-full flex items-center justify-center">
+                <span class="text-[clamp(0.5rem,14cqw,0.9rem)] font-bold leading-tight break-words uppercase">
+                  Kanban Cards
+                </span>
+              </div>
+            </button>
+            <button
+              class="@container bg-white border-2 border-black rounded-lg shadow-neo-sm hover:-translate-y-1 transition-transform aspect-square flex items-center justify-center text-center ring-brand-green ring-offset-2 focus:ring-2 overflow-hidden">
+              <div class="p-2 w-full h-full flex items-center justify-center">
+                <span class="text-[clamp(0.5rem,14cqw,0.9rem)] font-bold leading-tight break-words uppercase">
+                  Playing Cards
+                </span>
+              </div>
+            </button>
+            <button
+              class="@container bg-white border-2 border-black rounded-lg shadow-neo-sm hover:-translate-y-1 transition-transform aspect-square flex items-center justify-center text-center ring-brand-green ring-offset-2 focus:ring-2 overflow-hidden">
+              <div class="p-2 w-full h-full flex items-center justify-center">
+                <span class="text-[clamp(0.4rem,11cqw,0.8rem)] font-bold leading-[0.9] break-words uppercase">
+                  Cards Against Humanity
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- TODO: Convert to React PrintButton component
+          type PrintButtonProps {
+            onClick: () => void,
+            disabled?: boolean
+          }
+          -->
+        <button
+          class="w-full bg-brand-green text-black font-bold text-xl py-4 px-6 border-2 border-black rounded-lg shadow-neo hover:translate-x-1 hover:translate-y-1 hover:shadow-md transition-transform">
+          PRINT MY STICKERS
+        </button>
+      </section>
+
+      <!-- TODO: Convert to React PreviewDisplay component
+        type PreviewDisplayProps {
+          imageUrl: string,
+          labelText: string
+        }
+        -->
+      <section
+        class="bg-brand-gray border-2 border-black rounded-2xl p-6 shadow-neo-lg flex flex-col items-center justify-center"
+        data-purpose="sticker-preview">
+        <div class="flex-grow flex items-center justify-center w-full">
+          <img alt="Pixel art preview of a Bernese Mountain Dog with a block of cheese"
+            class="max-w-full max-h-full object-contain filter drop-shadow-lg w-[400px] h-auto"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCr-F0PiHZ3FI8BeIJyKMeEZvsj-ce3084l6pLsJ9NGAQIwAu5pxO86HC1jmdQTeuzSdsr4KMOGdrSOi8k1_Q9PQ2IaKR_tjae2K_Bb2SICtL8zEFMMhJiuVYGr7guFdEcsz9wySDJAwNW4pr0RfBvgH1uT5tQlAq5cbEdxDUmzmBDiEyNsmFv4fZFV1VAMbLle9loEtG8CRribhGZN_mVRQ6og-RTDyIG7GMsCel0Qmd5NizhpL4mFKtOn1sZTHDWp9E7KcF-yVg" />
+        </div>
+        <div class="text-center mt-4">
+          <p class="text-lg font-medium">Preview (6x4 Thermal Label)</p>
+          <img alt="Printer icon" class="w-10 h-10 mx-auto mt-2"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj_sCNjmS7OTt4a7bOyxz4iEfY7o8dnAGERMep39wo9iq3dIbc_CSI5J1mi_Qc-mjHxA28S8DzIiH1ip0_x-onnrCaRn3ha1xBPHr1sKm-wQ1z_pXLddyIrs4uhNm6IebGtjTp7VQRpjqW4HbLpoQFVhr_ZgPGzXFteRalYzTCDKbPux-8KcsEqbmsqqbpHPamRIOl2R3yDmJ6z5tue7gsK1Li9gHXeTf62TAAu0OeNVJglqj5I5o0jqMl3IKucCqNkyQnjyCwZg" />
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center mt-8">
+      <p class="text-gray-700">
+        High-quality black & white thermal labels delivered to your door.
+      </p>
+    </footer>
+  </div>
+</body>
+
+</html>
+
 </html>
