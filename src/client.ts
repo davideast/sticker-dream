@@ -45,6 +45,14 @@ function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+// TODO: Refactor this entire file to be more modular. Encapsulate
+// all DOM logic into their own functions. Have each function do
+// one thing and do it well. Pick one responibility such as printing
+// the image, generating the image, etc.
+
+// TODO: Add the ability to generate from the textarea prompt
+// in addition to the audio.
+
 async function resetRecorder() {
   audioChunks = [];
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -76,7 +84,7 @@ async function resetRecorder() {
     recordBtn.textContent = "Dreaming Up...";
 
     const abortWords = ["BLANK", "NO IMAGE", "NO STICKER", "CANCEL", "ABORT", "START OVER"];
-    if(!text || abortWords.some(word => text.toUpperCase().includes(word))) {
+    if (!text || abortWords.some(word => text.toUpperCase().includes(word))) {
       transcriptDiv.textContent = "No image generated.";
       recordBtn.classList.remove("loading");
       recordBtn.textContent = "Cancelled";
@@ -113,7 +121,7 @@ recordBtn.addEventListener("pointerdown", async () => {
   audioChunks = [];
   console.log(`Media recorder`, mediaRecorder);
   // Start recording
-  mediaRecorder.start();
+  mediaRecorder?.start();
   console.log(`Media recorder started`);
   recordBtn.classList.add("recording");
   recordBtn.textContent = "Listening...";
@@ -160,6 +168,7 @@ recordBtn.addEventListener("contextmenu", (e) => {
 });
 
 // Generate and print image from transcript
+// TODO: Refactor to separate logic for generate, print, and DOM logic
 async function generateAndPrint(prompt: string) {
   if (!prompt || prompt === "Transcribing...") {
     console.error("No valid prompt to generate");
@@ -195,7 +204,7 @@ async function generateAndPrint(prompt: string) {
     transcriptDiv.textContent = `${prompt}\n\nError: Failed to generate image`;
     alert(
       "Failed to generate image: " +
-        (error instanceof Error ? error.message : "Unknown error")
+      (error instanceof Error ? error.message : "Unknown error")
     );
   }
 }
