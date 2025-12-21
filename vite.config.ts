@@ -1,7 +1,11 @@
 // TODO: Upgrade this project to use the Astro Framework with React as the component system.
 import { defineConfig } from 'vite';
+import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
+  plugins: [
+    tailwindcss(),
+  ],
   server: {
     port: 7767,
     host: true,
@@ -14,4 +18,3 @@ export default defineConfig({
     },
   },
 });
-
