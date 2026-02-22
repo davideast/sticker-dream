@@ -1,4 +1,5 @@
 import { pipeline } from "@huggingface/transformers";
+import type { GenerateImageRequest } from "./shared/types.ts";
 
 // Initialize the transcriber
 const transcriber = await pipeline(
@@ -178,12 +179,14 @@ async function generateAndPrint(prompt: string) {
   try {
     transcriptDiv.textContent = `${prompt}\n\nGenerating & Printing...`;
 
+    const body: GenerateImageRequest = { prompt };
+
     const response = await fetch("/api/generate", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ prompt }),
+      body: JSON.stringify(body),
     });
 
     if (!response.ok) {
