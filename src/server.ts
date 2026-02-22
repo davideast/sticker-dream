@@ -3,6 +3,7 @@ import { serve } from '@hono/node-server';
 import { cors } from 'hono/cors';
 import { GoogleGenAI } from "@google/genai";
 import { printToUSB, watchAndResumePrinters } from './print.ts';
+import type { GenerateImageRequest } from './shared/types.ts';
 
 const app = new Hono();
 const PORT = 3000;
@@ -63,7 +64,7 @@ async function generateImage(prompt: string): Promise<Buffer | null> {
  * API endpoint to generate and print image
  */
 app.post('/api/generate', async (c) => {
-  const { prompt } = await c.req.json();
+  const { prompt } = await c.req.json<GenerateImageRequest>();
 
   if (!prompt) {
     return c.json({ error: 'Prompt is required' }, 400);
