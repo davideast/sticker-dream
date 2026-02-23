@@ -48,7 +48,7 @@ To improve productivity and prevent conflicts, the following steps should be tak
         -   `src/client/api.ts`: API client functions using the shared types.
     -   Keep `src/client.ts` as a thin entry point that orchestrates these modules.
 
-4.  **Refactor `src/server.ts`**:
+4.  **Refactor `src/server.ts`** (Completed on 2026-02-23):
     -   Extract image generation logic into `src/server/ai.ts` or `src/services/ai.ts`.
     -   Keep `src/server.ts` focused on route definitions and server configuration.
 
